@@ -15,7 +15,9 @@ Release scripts for all of Escale's workflows
 ![Example](docs/images/releaser-incremental-tag.gif)
 
 1. Prints the commits that are being considered for the version bump
-2. Uses `conventional-recommended-bump` and `semver` to figure out the next version
+2. Figures out the next version with `semver`, from the commits since the last tag (angular convention):
+   a `BREAKING CHANGE` note in the body or footer is major (minor while on `0.x`), a `feat:` is minor,
+   anything else is patch. `feat!:` alone is not recognized.
 3. Asks for your approval
 4. Creates the new tag on the current commit
 5. Pushes the tag
