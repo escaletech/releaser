@@ -8,7 +8,13 @@ jobs:
     docker:
       - image: circleci/node:12
     steps:
-      - checkout
+      - run:
+          name: Checkout code
+          command: |
+            git init
+            git remote add origin "https://github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}.git"
+            git fetch --depth 1 origin "${CIRCLE_SHA1}"
+            git checkout --force FETCH_HEAD
       - run: npm install
       - run: npm run lint
       - run: npm run typecheck
